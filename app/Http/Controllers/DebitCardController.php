@@ -47,7 +47,9 @@ class DebitCardController extends BaseController
             'expiration_date' => Carbon::now()->addYear(),
         ]);
 
-        return response()->json(new DebitCardResource($debitCard), HttpResponse::HTTP_CREATED);
+        return response()->json([
+            'data' => new DebitCardResource($debitCard)
+        ], HttpResponse::HTTP_CREATED);
     }
 
     /**
