@@ -15,7 +15,7 @@ class CreateScheduledRepaymentsTable extends Migration
     {
         Schema::create('scheduled_repayments', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('loan_id');
+            $table->unsignedBigInteger('loan_id');
             $table->integer('amount');
             $table->integer('outstanding_amount');
             $table->string('currency_code');
