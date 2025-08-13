@@ -16,9 +16,19 @@ class DebitCardTransactionCreateRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        $debitCard = DebitCard::find($this->input('debit_card_id'));
+        // If debit_card_id is missing, let validation handle it first
+        if (!$this->input('debit_card_id')) {
+            return true; // Let validation fail first
+        }
 
-        return $debitCard && $this->user()->can('create', [DebitCardTransaction::class, $debitCard]);
+        $debitCard = DebitCard::find($this->input('debit_card_id'));
+        
+        // If debit card doesn't exist, let validation handle it (exists rule will fail)
+        if (!$debitCard) {
+            return true; // Let validation fail first
+        }
+
+        return $this->user()->can('create', [DebitCardTransaction::class, $debitCard]);
     }
 
     /**

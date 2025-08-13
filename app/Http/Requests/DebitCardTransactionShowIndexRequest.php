@@ -15,6 +15,11 @@ class DebitCardTransactionShowIndexRequest extends FormRequest
      */
     public function authorize(): bool
     {
+        // If debit_card_id is missing, let validation handle it first
+        if (!$this->input('debit_card_id')) {
+            return true; // Let validation fail first
+        }
+
         $debitCard = DebitCard::find($this->input('debit_card_id'));
 
         return $debitCard && $this->user()->can('view', $debitCard);

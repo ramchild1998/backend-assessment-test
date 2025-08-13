@@ -51,7 +51,9 @@ class DebitCardTransactionController extends BaseController
             'currency_code' => $request->input('currency_code'),
         ]);
 
-        return response()->json(new DebitCardTransactionResource($debitCardTransaction), HttpResponse::HTTP_CREATED);
+        return response()->json([
+            'data' => new DebitCardTransactionResource($debitCardTransaction)
+        ], HttpResponse::HTTP_CREATED);
     }
 
     /**
