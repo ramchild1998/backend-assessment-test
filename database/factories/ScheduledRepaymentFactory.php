@@ -22,7 +22,14 @@ class ScheduledRepaymentFactory extends Factory
     public function definition(): array
     {
         return [
-            // TODO: Complete factory
+            'loan_id' => \App\Models\Loan::factory(),
+            'amount' => $this->faker->numberBetween(100, 2000),
+            'outstanding_amount' => function (array $attributes) {
+                return $attributes['amount'];
+            },
+            'currency_code' => $this->faker->randomElement(['VND', 'SGD']),
+            'due_date' => $this->faker->date(),
+            'status' => \App\Models\ScheduledRepayment::STATUS_DUE,
         ];
     }
 }

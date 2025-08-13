@@ -22,7 +22,15 @@ class LoanFactory extends Factory
     public function definition(): array
     {
         return [
-            // TODO: Complete factory
+            'user_id' => \App\Models\User::factory(),
+            'amount' => $this->faker->numberBetween(1000, 10000),
+            'terms' => $this->faker->numberBetween(1, 12),
+            'outstanding_amount' => function (array $attributes) {
+                return $attributes['amount'];
+            },
+            'currency_code' => $this->faker->randomElement(['VND', 'SGD']),
+            'processed_at' => $this->faker->date(),
+            'status' => \App\Models\Loan::STATUS_DUE,
         ];
     }
 }
